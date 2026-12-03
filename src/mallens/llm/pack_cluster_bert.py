@@ -177,7 +177,7 @@ def pack_cluster_with_graph(cluster: Cluster, s1: "Stage1Result", s2: Stage2Resu
     #     print("Subgraph:", cluster_graph.number_of_nodes())
     #     print("Nodes:", list(cluster_graph.nodes()))
     #     cluster_id = getattr(cluster, 'cluster_id', 'unknown')
-    #     _save_cluster_subgraph(cluster_graph, str(cluster_id), Path("/mnt/SATA_3/akila/AK_PHD3/droidlens3/cluster_graphs"))
+    #     _save_cluster_subgraph(cluster_graph, str(cluster_id), Path("cluster_graphs"))
 
     weights = [max(0.05, s3.scores.get(c, 0.0)) for c in cluster.class_names]
     total_w = sum(weights)
