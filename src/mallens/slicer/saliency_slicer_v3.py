@@ -138,8 +138,8 @@ def load_api_sets(csv_path: str, txt_path: str):
 
 
 # Usage
-CSV_FILE = "/mnt/SATA_3/akila/AK_PHD3/droidlens3/data/sensitive_apis.csv"
-TXT_FILE = "/mnt/SATA_4/akila/LAMDAnalysis/LAMD/dataset/sensitive_and_sink_apis.txt"
+CSV_FILE = "sensitive_apis.csv"
+TXT_FILE = "sensitive_and_sink_apis.txt"
 
 (
     SENSITIVE_API_PATTERNS,
