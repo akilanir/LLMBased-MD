@@ -32,7 +32,7 @@ from mallens.features.api_taxonomy import ApiTaxonomy
 
 # log = logging.getLogger("droidlens.census")
 from loguru import logger
-cfg = Config.load("/mnt/SATA_3/akila/AK_PHD3/droidlens3/configs/default.yaml")
+cfg = Config.load("configs/default.yaml")
 setup_logging(cfg.logging.level, cfg.logging.androguard_level, cfg.paths.log_file)
 
 TAGS = {
