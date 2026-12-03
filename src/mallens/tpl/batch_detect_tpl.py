@@ -458,9 +458,9 @@ def batch_detect_tpl(
 
 
 # if __name__ == "__main__":
-#     APK_DECOMPILED_PATH = Path("/mnt/SATA_4/akila/GraphBasedMD/DroidLens/.droidlens_cache_decomp/0a6d35476819afa791ae37428aeb473ce89a850573ecf486e12afb4bea9d2086/0A6D35476819AFA791AE37428AEB473CE89A850573ECF486E12AFB4BEA9D2086")
-#     LIB_INDEX = Path("/mnt/SATA_4/akila/GraphBasedMD/datasets/tpl_embeddings/lib_indexes")
-#     EMBEDDING_PKL = Path("/mnt/SATA_4/akila/GraphBasedMD/datasets/tpl_embeddings/smali_raw_embeddings.pkl")
+#     APK_DECOMPILED_PATH = Path("/0a6d35476819afa791ae37428aeb473ce89a850573ecf486e12afb4bea9d2086/0A6D35476819AFA791AE37428AEB473CE89A850573ECF486E12AFB4BEA9D2086")
+#     LIB_INDEX = Path("lib_indexes")
+#     EMBEDDING_PKL = Path("smali_raw_embeddings.pkl")
 #     smali_files = collect_files(APK_DECOMPILED_PATH, ".smali")
 
 #     results = batch_detect_tpl(smali_files, LIB_INDEX, EMBEDDING_PKL)
