@@ -116,7 +116,7 @@ def pack_summary_cluster(cluster: Cluster, s1: "Stage1Result", s2: Stage2Result,
         print("Subgraph:", cluster_graph.number_of_nodes())
         print("Nodes:", list(cluster_graph.nodes()))
         cluster_id = getattr(cluster, 'cluster_id', 'unknown')
-        _save_cluster_subgraph(cluster_graph, str(cluster_id), Path("/mnt/SATA_3/akila/AK_PHD3/droidlens3/cluster_graphs"))
+        _save_cluster_subgraph(cluster_graph, str(cluster_id), Path("cluster_graphs"))
 
     # ---- Parallel summarisation (same as before) ----
     from collections import OrderedDict
@@ -236,7 +236,7 @@ def pack_cluster_with_graph(cluster: Cluster, s1: "Stage1Result", s2: Stage2Resu
         print("Subgraph:", cluster_graph.number_of_nodes())
         print("Nodes:", list(cluster_graph.nodes()))
         cluster_id = getattr(cluster, 'cluster_id', 'unknown')
-        _save_cluster_subgraph(cluster_graph, str(cluster_id), Path("/mnt/SATA_3/akila/AK_PHD3/droidlens3/cluster_graphs"))
+        _save_cluster_subgraph(cluster_graph, str(cluster_id), Path("cluster_graphs"))
 
     parts.append("\n## DECOMPILED ATTENTION BASED IMPORTANT SOURCES:")
     # budget shared by importance: seed gets the largest slice
