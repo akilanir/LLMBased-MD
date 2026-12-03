@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path("/mnt/SATA_4/akila/GraphBasedMD/DroidLens/mystique_stage3_results/stage3_20260904_113439")
+ROOT = Path("mystique_stage3_results/stage3_20260904_113439")
 
 print("=" * 80)
 print("ROOT:", ROOT)
