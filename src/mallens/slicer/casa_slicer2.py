@@ -749,7 +749,7 @@ def smart_slice_class(
 if __name__ == "__main__":
     # Step 1: Build benign prototypes from a folder of benign Java files
     # build_benign_prototypes_from_folder(
-    #     folder_path="/mnt/SATA_4/akila/GraphBasedMD/datasets/benignClasses/APIBasedBenignClasses",
+    #     folder_path="/APIBasedBenignClasses",
     #     output_path="benign_prototypes.npz",
     #     n_clusters=256,
     #     max_windows=200000,
