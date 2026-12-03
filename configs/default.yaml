@@ -1,6 +1,6 @@
 paths:
   cache_dir: ".mallens_cache_aggObfLarge"
-  cache_dir_decomp: "/srv/akila/mallens/.mallens_cache_decomp"
+  cache_dir_decomp: ".mallens_cache_decomp"
   jadx_binary: "jadx" # PLEASE CHANGE THE JADX BIN DIR HERE
   log_file: "global_logfiles/pipeline.log"
   apktool_binary: "apktool" #PLEASE CHANGE THE JADX BIN DIR HERE
@@ -80,7 +80,7 @@ importance:
 
 clustering:
   max_seeds: 15 #30
-  min_seed_score: 0.15   
+  min_seed_score: 0   
   max_hops: 2
   token_budget_per_cluster: 10000
   tokens_per_loc: 9.0          # rough java-source token estimate
