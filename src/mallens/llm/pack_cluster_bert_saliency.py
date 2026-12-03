@@ -452,7 +452,7 @@ def pack_cluster_class_blocks_with_graph(cluster: Cluster, s1: "Stage1Result", s
                 else:
                     class_code_attention = saliency_slice_whole_class(src_clean,keep_ratio=0.7,use_attention_fusion=True)
                     # class_code_attention = src_clean
-                    # class_code_attention = prune_code_with_trained_model(model_dir="/mnt/SATA_4/akila/vLLMTest/TrainBert/models/codebert_pruner", class_source=src_clean, keep_ratio=0.7)
+                    # class_code_attention = prune_code_with_trained_model(model_dir="vLLMTest/TrainBert/models/codebert_pruner", class_source=src_clean, keep_ratio=0.7)
                     # user = PRO.format(code=src_clean)
                     # print("--------- Calling LLM to prune....")
                     # try:
