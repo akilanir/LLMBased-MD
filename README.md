@@ -20,8 +20,9 @@ turns the cluster verdicts into a single APK-level verdict
 5. [Configuration](#configuration)
 6. [Running MalLens](#running-mallens)
 7. [Evaluating on a dataset (`evaluate_analysis2.py`)](#evaluating-on-a-dataset-evaluate_analysis2py)
-8. [Outputs](#outputs)
-9. [Troubleshooting](#troubleshooting)
+8. [APK lists and dataset reconstruction](#apk-lists-and-dataset-reconstruction)
+9. [Outputs](#outputs)
+10. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -65,7 +66,8 @@ MalLens/
 │
 ├── data/
 │   ├── sensitive_apis.csv      # sensitive-API patterns with category/weight/permission
-│   └── sens.txt                # sensitive-API list (plain text)
+│   ├── sens.txt                # sensitive-API list (plain text)
+│   └── apk_list/               # SHA-256 lists of every APK used in the paper (no APK files)
 │
 ├── scripts/                    # entry points (run from the repo root)
 │   ├── 01_build_graph.py       # stage 1 only
@@ -317,6 +319,57 @@ For each APK, the script:
 | MALICIOUS | anything else (BENIGN, SUSPICIOUS, UNKNOWN) | FN |
 | BENIGN | BENIGN or SUSPICIOUS | TN |
 | BENIGN | anything else (MALICIOUS, UNKNOWN) | FP |
+
+
+## APK lists and dataset reconstruction
+
+`data/apk_list/` holds the SHA-256 hash of every APK used in the three main
+experiments. We do not redistribute APKs. The malware and benign samples come
+from public collections (Malradar and LAMD) and can be obtained from their
+original sources by hash.
+
+| File | Content |
+|------|---------|
+| `main.csv`, `main.txt` | all APKs of the main experiment (`<N>` APKs) |
+| `main_malicious.txt`, `main_malicious.csv` | the malware part (`<N>` APKs) |
+| `main_benign.txt`, `main_benign.csv` | the benign part (`<N>` APKs) |
+| `temporal.csv`, `temporal.txt` | APKs of the temporal-drift experiment (`<N>` APKs) |
+| `temporal_malicious.*`, `temporal_benign.*` | the same list split by label |
+| `obfuscated.csv` | obfuscated experiment: one row per original APK and obfuscation flag |
+| `obfuscated_originals.txt` | the distinct original APKs behind the obfuscated set (`<N>` APKs) |
+| `obfuscated_<FLAG>.txt` | originals per obfuscation setting (see below) |
+| `MANIFEST.md` | counts per list, overlaps between lists and a checksum for every file |
+
+Hashes are lower-case SHA-256 of the APK file. The `.csv` files have the
+columns `sha256,label,dataset`. `label` is the ground truth (`malicious` or
+`benign`) and `dataset` is the source collection (for example `Malradar-0` or
+`LAMDBEN1`).
+
+**Obfuscated set.** The obfuscated APKs are not distributed. They are generated
+from the original APKs listed in `obfuscated_originals.txt`. The `obf_flag`
+column says which setting was applied: `RN` renaming, `ENC` string encryption,
+`REF` reflection and `CF` control-flow obfuscation. A flag such as `ENC_REF`
+means the settings were combined. The obfuscated set is a subset of the main
+set, so its originals also appear in `main.txt`. `<add the obfuscation tool and
+the option set used for each flag here>`
+
+### Rebuild the evaluation dataset
+
+1. Download the APKs by hash from the original sources into one folder (any
+   sub-folder layout works).
+2. Arrange them in the layout that `evaluate_analysis2.py` expects:
+
+```bash
+python scripts/prepare_dataset.py --apks /path/to/downloaded_apks --out /path/to/dataset_root
+```
+
+   This copies each APK to `dataset_root/malware/` or `dataset_root/benign/`
+   according to `data/apk_list/main_malicious.txt` and `main_benign.txt`, and
+   prints how many hashes it could not find.
+3. Run the evaluation as described above with `--root /path/to/dataset_root`.
+
+To check your copy of a list against the released one, compare it with the
+checksum in `data/apk_list/MANIFEST.md`.
 
 ### Output
 
