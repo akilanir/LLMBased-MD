@@ -167,7 +167,7 @@ for the main pipeline): `faiss-cpu`, `scikit-learn`, `sentence-transformers`,
 
 ```bash
 # 1. Clone
-git clone https://github.com/akilanir/MalLens.git
+git clone pathToGitrepo.git
 cd MalLens
 
 # 2. Create a Python 3.10 environment
@@ -220,7 +220,7 @@ All settings live in `configs/default.yaml`. Before the first run, check these:
 | Key | Default | What to change |
 |-----|---------|----------------|
 | `paths.cache_dir` | `.mallens_cache_aggObfLarge` | where stage caches are stored |
-| `paths.cache_dir_decomp` | `/srv/akila/mallens/.mallens_cache_decomp` | **absolute path on the original machine; change it** to a directory you can write to |
+| `paths.cache_dir_decomp` | `.mallens_cache_decomp` | **absolute path on the original machine; change it** to a directory you can write to |
 | `paths.jadx_binary` | `jadx` | full path if jadx is not on `PATH` |
 | `paths.apktool_binary` | `apktool` | full path if apktool is not on `PATH` |
 | `llm.base_url` | `http://localhost:11434` | your Ollama endpoint |
