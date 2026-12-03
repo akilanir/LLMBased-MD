@@ -139,7 +139,7 @@ def extract_role_evidence(apk):
     return payload
 
 # if __name__ == "__main__":
-#     apk_path = "/mnt/SATA_3/akila/AK_PHD3/AgentDroid/apks/benign-LAMD/1C02675B33E015C28B5B89D16096E2D9BE09AD001C0EE034CFCC904D02A9B6F0.apk"
+#     apk_path = "1C02675B33E015C28B5B89D16096E2D9BE09AD001C0EE034CFCC904D02A9B6F0.apk"
 #     apk, d, dx = AnalyzeAPK(apk_path)
 #     evidence = extract_role_evidence(apk)
 #     print(json.dumps(evidence, indent=2, ensure_ascii=False))
