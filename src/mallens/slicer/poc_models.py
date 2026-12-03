@@ -4,8 +4,8 @@ PoC: Compare saliency-based pruning with different Code Language Models
      (CodeBERT, UnixCoder, GraphCodeBERT).
 
 Usage:
-    python poc_models.py --input_dir /mnt/SATA_3/akila/AK_PHD3/droidlens3/src/droidlens/slicer/temp \
-                               --output_base /mnt/SATA_3/akila/AK_PHD3/droidlens3/src/droidlens/slicer/outputs \
+    python poc_models.py --input_dir /slicer/temp \
+                               --output_base /slicer/outputs \
                                --model_name codesage/codesage-small \
                                --keep_ratio 0.7
                                microsoft/unixcoder-base
